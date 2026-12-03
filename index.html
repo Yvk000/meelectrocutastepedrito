@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Você decide o futuro da IA</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0d0814;
+      color: #f4effa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, rgba(16, 185, 129, 0.16), transparent 28%),
+                  radial-gradient(circle at bottom right, rgba(217, 70, 239, 0.18), transparent 22%),
+                  #0d0814;
+    }
+
+    .container {
+      width: min(100%, 560px);
+      padding: 42px 30px;
+      border-radius: 24px;
+      background: rgba(24, 16, 38, 0.96);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+      line-height: 1.05;
+      text-align: center;
+      letter-spacing: -0.04em;
+      color: #34d399;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.9;
+      text-align: center;
+      color: #dcd3e8;
+      max-width: 100%;
+    }
+
+    .button-group {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 16px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      width: 100%;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ede4f7;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary {
+      background: #10b981;
+      color: #041c13;
+      box-shadow: 0 12px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .status {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(38, 25, 58, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      min-height: 52px;
+      display: grid;
+      place-items: center;
+      color: #c5b4d9;
+      text-align: center;
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        padding: 28px 18px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Você decide o futuro da IA</h1>
+    <p>
+      Assim que saiu da escola você se depara com uma nova tecnologia, um chat que consegue responder todas as dúvidas que uma pessoa pode ter,
+      ele também gera imagens e áudios hiper-realistas. Qual o primeiro pensamento?
+    </p>
+
+    <div class="button-group">
+      <button class="btn-secondary" id="scaryButton">Isso é assustador!</button>
+      <button class="btn-primary" id="amazingButton">Isso é maravilhoso!</button>
+    </div>
+
+    <div class="status" id="statusMessage">
+      Escolha uma opção para ver o próximo passo.
+    </div>
+  </main>
+
+  <script>
+    const statusEl = document.getElementById('statusMessage');
+    document.getElementById('scaryButton').addEventListener('click', () => {
+      statusEl.textContent = 'Você escolheu cautela. A IA deve ser usada com responsabilidade e segurança.';
+      statusEl.style.color = '#fdba74';
+      statusEl.style.backgroundColor = 'rgba(124, 45, 18, 0.75)';
+    });
+
+    document.getElementById('amazingButton').addEventListener('click', () => {
+      statusEl.textContent = 'Você escolheu entusiasmo. A IA pode transformar a rotina e abrir novas possibilidades.';
+      statusEl.style.color = '#a7f3d0';
+      statusEl.style.backgroundColor = 'rgba(6, 78, 59, 0.85)';
+    });
+  </script>
+</body>
+</html>
